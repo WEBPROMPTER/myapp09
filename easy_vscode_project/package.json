@@ -1,0 +1,44 @@
+{
+  "name": "jewels-of-mehran",
+  "version": "1.0.0",
+  "description": "100% Offline Pakistani Match-3 Puzzle Game in Pure HTML5, CSS3 & JavaScript (Windows EXE + Android 5.0-17+ APK)",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:exe": "electron-builder --win portable --x64",
+    "apk:init": "npx cap add android",
+    "apk:sync": "npx cap sync android",
+    "apk:open": "npx cap open android"
+  },
+  "build": {
+    "appId": "com.mehran.jewelsofmehran",
+    "productName": "Jewels of Mehran",
+    "files": [
+      "electron-main.js",
+      "www/**/*"
+    ],
+    "directories": {
+      "output": "dist_windows_exe"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "electron": "^31.4.0",
+    "electron-builder": "^24.13.3"
+  }
+}

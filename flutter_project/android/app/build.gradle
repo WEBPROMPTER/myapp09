@@ -1,0 +1,75 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode') ?: '1'
+def flutterVersionName = localProperties.getProperty('flutter.versionName') ?: '1.0.0'
+
+// Future-proof SDK resolution: defaults to API 36 (Android 17) and automatically
+// upgrades if a newer Flutter/Android SDK (Android 18 API 37, 19 API 38, 20 API 39+) is installed.
+def configuredCompileSdk = Math.max(36, flutter.compileSdkVersion ?: 36)
+def configuredTargetSdk  = Math.max(36, flutter.targetSdkVersion ?: 36)
+
+android {
+    namespace "com.mehran.jewels_of_mehran"
+    compileSdk configuredCompileSdk
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "com.mehran.jewels_of_mehran"
+
+        // CORE REQUIREMENT: Support Android 5.0 Lollipop (API 21) and above
+        minSdkVersion 21
+
+        // Supports Android 17 (API 36) and forward-compatible with Android 18, 19, 20+
+        targetSdkVersion configuredTargetSdk
+
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+
+        // Essential for Android 5.0 (API 21) compatibility
+        multiDexEnabled true
+    }
+
+    buildTypes {
+        release {
+            // Signing with debug keys so `flutter build apk --release` works out of the box;
+            // replace with your release keystore before Play Store upload.
+            signingConfig signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation "androidx.multidex:multidex:2.0.1"
+}

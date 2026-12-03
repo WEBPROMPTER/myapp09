@@ -1,0 +1,35 @@
+name: jewels_of_mehran
+description: >-
+  Complete 100% offline Pakistani-themed Match-3 puzzle game built with Flutter
+  and Flame Engine. Runs on Android 5.0 (API 21) to Android 17+ (API 36+),
+  iOS, Windows PC, and Web from a single codebase.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Flame 2D Game Engine (100% Offline Canvas rendering & input system)
+  flame: ^1.18.0
+
+  # Persistent local storage for Language, Resolution, Volume, Graphics & Progress
+  shared_preferences: ^2.3.2
+
+  # Offline audio playback using procedurally synthesized in-memory WAV bytes
+  # (Zero external network or server required)
+  audioplayers: ^6.1.0
+
+  # Hardware & Android SDK API level detection (API 21..36+ auto-graphics scaling)
+  device_info_plus: ^10.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

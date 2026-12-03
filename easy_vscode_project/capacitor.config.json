@@ -1,0 +1,10 @@
+{
+  "appId": "com.mehran.jewelsofmehran",
+  "appName": "Jewels of Mehran",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "minWebViewVersion": 37,
+    "allowMixedContent": false
+  }
+}
